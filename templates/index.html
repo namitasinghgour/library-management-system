@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="text-center py-5">
+  <h1 class="mb-3">Welcome to Library Management System</h1>
+  <p class="mb-4">Please log in to continue.</p>
+  <a href="{{ url_for('login') }}" class="btn btn-primary">Login</a>
+</div>
+{% endblock %}

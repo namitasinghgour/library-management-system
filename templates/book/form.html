@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-3">{{ mode }} Book</h2>
+<form method="post">
+  {{ form.hidden_tag() }}
+
+  <div class="mb-3">
+    {{ form.title.label(class="form-label") }}
+    {{ form.title(class="form-control") }}
+  </div>
+
+  <div class="mb-3">
+    {{ form.author.label(class="form-label") }}
+    {{ form.author(class="form-control") }}
+  </div>
+
+  <div class="mb-3">
+    {{ form.category.label(class="form-label") }}
+    {{ form.category(class="form-control") }}
+  </div>
+
+  <div class="mb-3">
+    {{ form.total_copies.label(class="form-label") }}
+    {{ form.total_copies(class="form-control") }}
+  </div>
+
+  {{ form.submit(class="btn btn-primary") }}
+  <a href="{{ url_for('books_list') }}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

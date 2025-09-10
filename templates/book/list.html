@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>Books</h2>
+  <a class="btn btn-primary" href="{{ url_for('books_add') }}">Add Book</a>
+</div>
+
+<form class="row g-2 mb-3">
+  <div class="col-md-4">
+    <input class="form-control" type="search" name="q" placeholder="Search title/author/category" value="{{ q }}">
+  </div>
+  <div class="col-md-2">
+    <button class="btn btn-outline-secondary w-100">Search</button>
+  </div>
+</form>
+
+<div class="table-responsive">
+<table class="table table-bordered table-hover">
+  <thead>
+    <tr>
+      <th>Title</th><th>Author</th><th>Category</th>
+      <th>Total</th><th>Available</th><th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for b in books %}
+    <tr>
+      <td>{{ b.title }}</td>
+      <td>{{ b.author }}</td>
+      <td>{{ b.category or '-' }}</td>
+      <td>{{ b.total_copies }}</td>
+      <td>{{ b.available_copies }}</td>
+      <td>
+        <a class="btn btn-sm btn-warning" href="{{ url_for('books_edit', book_id=b.id) }}">Edit</a>
+        <form method="post" action="{{ url_for('books_delete', book_id=b.id) }}" class="d-inline"
+              onsubmit="return confirm('Delete this book?');">
+          <button class="btn btn-sm btn-danger">Delete</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}
